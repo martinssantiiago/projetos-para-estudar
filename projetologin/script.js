@@ -40,3 +40,31 @@ function cadastrar() {
   alert("Cadastro Realizado Com Sucesso!");
   window.location.heref = "login.html";
 }
+
+
+function login() {
+  const email = document.getElementById(`email`).value
+  const senha = document.getElementById(`senha`).value
+
+  const usuarioSalvo = JSON.parse(localStorage.getItem("usuario"))
+  
+  if(!usuarioSalvo) {
+    alert(`Nenhum usuário cadastrado!`)
+    return;
+  }
+
+  if (email === usuarioSalvo.email && senha === usuarioSalvo.senha) {
+    localStorage.setItem(`usuarioLogado`, JSON.stringify(usuarioSalvo))
+    window.location.herf = "dashboard.html"
+  } else {
+    alert("Email ou senha incorretos!");
+  }
+
+}
+
+
+function logout() {
+  localStorage.removeItem("usuarioLogado")
+  window.location.heref = "login.html"
+}
+
